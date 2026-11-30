@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<!-- 키보드·마우스 놀이학교 v2 (확장팩 2: 아이템 효과·탈것·펫 성장·세트·보물상자·도감·3D 그림)
+<!-- 키보드·마우스 놀이학교 v4 (확장팩 2~6: 아이템 효과·탈것·펫 성장·세트·보물상자·도감·3D 그림·온라인 저장·터치 모드)
      3D 그림: Microsoft Fluent Emoji, MIT License, Copyright (c) Microsoft Corporation -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>키보드·마우스 놀이학교</title>
 <style>
 *{box-sizing:border-box}
@@ -523,6 +524,69 @@ small{font-weight:400;opacity:.75;font-size:.75em}
 .ufo-beam{position:absolute;left:30%;top:52%;width:40%;height:70%;background:linear-gradient(rgba(253,224,71,.6),transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);animation:tw3 .8s infinite alternate}
 .v-ride.r_skate .fe{transform:rotate(48deg) scale(1.2)}
 .sk-wind{position:absolute;left:78%;top:30%;width:40%;height:40%;background:repeating-linear-gradient(180deg,rgba(148,163,184,.8) 0 calc(var(--u)*2.5),transparent calc(var(--u)*2.5) calc(var(--u)*9));animation:trail .5s infinite alternate}
+/* ===== 확장팩 5 (v3): 온라인 저장 ===== */
+.clrow{margin-top:10px;padding-top:10px;border-top:2px dashed #e5e7eb}.clrow.err .stxt{color:#b45309}
+.clhelp{text-align:left;font-size:14px;line-height:1.7;background:#f0f9ff;border-radius:12px;padding:10px 14px;margin:6px 0 12px;color:#334155}
+.clf{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:800;text-align:left}.clf span{width:110px;flex:none;font-size:14px}
+.clin{flex:1;width:100%;font-size:15px;padding:8px 10px;border:2px solid #cbd5e1;border-radius:10px;font-family:Consolas,monospace}
+.clcmp{display:flex;gap:12px;margin:8px 0}.clcol{flex:1;background:#f8fafc;border-radius:12px;padding:10px;font-size:14px;line-height:1.8;text-align:left}.clcol b{display:block;font-size:16px}.clcol small{color:#64748b}
+#cloudst{position:fixed;right:10px;bottom:8px;z-index:40;background:rgba(255,255,255,.9);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;color:#334155;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#cloudst.off,#cloudst:empty{display:none}#cloudst.err{background:#fef3c7;color:#b45309}
+#scr-game.on~#cloudst{display:none}
+/* ===== 확장팩 6 (v4): 터치 모드 · 작은 화면 ===== */
+.scr{height:100dvh}
+body.touch{touch-action:manipulation;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body.touch .foot,body.touch .mouse,body.touch .peek{display:none}
+.card.pconly{opacity:.6}.card.pconly .thumb{filter:grayscale(.7)}.card.pconly .tag{background:#1d4ed8}
+.pcm{font-size:.8em;opacity:.8}.tmode.on{background:#ec4899!important;color:#fff}
+/* 조작 버튼 */
+#pad{position:fixed;left:0;right:0;bottom:0;height:0;z-index:8;pointer-events:none}
+#pad>*{position:absolute;bottom:10px;pointer-events:auto;touch-action:none;user-select:none}
+.vjoy{left:12px;width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.3);border:3px solid rgba(255,255,255,.8);box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.vjoy.r{left:auto;right:12px}
+.vjoy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 3px 6px rgba(0,0,0,.3);pointer-events:none}
+.vcl{display:flex;gap:10px;align-items:flex-end}.vcl.l{left:12px}.vcl.r{right:12px}.vcl.col{flex-direction:column-reverse}
+.vbtn{width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.88);color:#1f2937;font-size:26px;font-weight:800;line-height:1;box-shadow:0 5px 0 rgba(0,0,0,.28);padding:0;display:flex;align-items:center;justify-content:center}
+.vbtn.big{width:84px;height:84px;font-size:34px}.vbtn.on{background:#fde047;transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.vbtn .fe{width:38px;height:38px}.vbtn.big .fe{width:48px;height:48px}
+/* 폰을 돌려 주세요 */
+#rot{display:none;position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.92);color:#fff;align-items:center;justify-content:center;text-align:center;font-size:22px;font-weight:800}
+#rot.on{display:flex}#rot .ri{font-size:64px;display:block}#rot p{margin:10px 0 18px}
+body.touch #toast{bottom:auto;top:54px}
+body.touch .w2t,body.touch .w2r,body.touch .win2,body.touch .vid,body.touch .icon{touch-action:manipulation}
+body.touch .w2t,body.touch .w2r{touch-action:none}body.touch .w2r{width:44px;height:44px;line-height:44px;font-size:28px}
+body.touch .w2b button{width:54px}body.touch .ci{padding:12px 16px}body.touch .adx{min-width:40px;min-height:40px}
+@media (max-width:1100px){.masc{display:none}}
+/* 작은 화면 (폰) */
+@media (max-width:900px),(max-height:560px){
+  .scr{padding:8px 10px}
+  #scr-profiles h1{font-size:22px;margin:6px 0 2px}.sub{font-size:15px;margin:0 0 10px}
+  #plist{gap:12px}.pcard{width:210px;padding:26px 14px 10px;border-radius:20px}.pcard .av2{--s:68px!important}.pname{font-size:21px;margin-top:4px}.pinfo{font-size:12px;margin:2px 0}.pcard .go{margin:8px 0 6px}
+  #store{margin-top:12px;padding:8px 10px;font-size:12px}
+  .top{gap:6px}.opts{flex:1 1 100%;justify-content:center}#me{flex:1 1 280px;min-width:0;padding:8px 10px;gap:8px;border-radius:16px}#me .av2{--s:50px!important;margin:8px 26px 0 8px}
+  .masc,.xptxt,.mebf{display:none}.mename{font-size:17px}.mename small{font-size:.7em}.merank{font-size:12px}.mestat{font-size:12px}.lvb{font-size:13px}
+  .opts{flex-direction:row;flex-wrap:wrap;align-items:center;padding:6px 8px;gap:4px 10px;border-radius:16px}.optrow{font-size:12px;gap:5px}.optrow>span{width:auto}
+  .seg button{padding:5px 9px;font-size:13px}.mini{font-size:12px;padding:5px 8px}
+  .cont{font-size:16px;padding:8px 16px;margin:8px auto 2px}.cont small{font-size:11px}
+  .wtabs{gap:4px;margin-top:8px}.wtabs button{min-width:0;flex:1 1 30%;font-size:13px;padding:8px 2px;border-radius:12px 12px 0 0}.wtabs small{display:block}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;padding:10px;margin-bottom:14px}
+  .thumb{height:74px}.te{font-size:38px}.ct{font-size:13px;margin-top:4px}.cs{font-size:15px}.shoph{font-size:16px}
+  .shoptabs button{padding:6px 10px;font-size:13px}.sitem{padding:8px}.sname{font-size:13px}.sfx,.sset{font-size:11px}.sitem .btn{font-size:14px;padding:7px 8px}
+  .craft{gap:12px;padding:10px}.mrow{gap:8px;padding:8px}.mt{min-width:140px;font-size:14px}.mbar{width:130px}.chest{gap:8px;padding:8px}.che{font-size:40px}.cht{font-size:14px}
+  #mbox{padding:14px 16px;border-radius:18px;max-height:94dvh;overflow:auto;width:94%}
+  .mtitle{font-size:20px;margin-bottom:6px}.mhow{font-size:14px;line-height:1.5;margin:4px 0 8px}.mnote{margin:6px 0 4px;font-size:12px}.mbtns{margin-top:10px;gap:8px}
+  .btn{font-size:14px;padding:8px 14px}.btn.big{font-size:17px;padding:10px 18px}.rstars{font-size:40px}.earn{font-size:14px;padding:6px}.rankup{font-size:15px;margin-top:6px}
+  .tryw{gap:6px;margin:2px 0 6px}.tryc{min-height:0;padding:6px 26px 12px;gap:10px}.tryc .av2{--s:60px!important}.tryc canvas{width:120px;height:114px}.tryn{font-size:17px}.trycmp{display:none}
+  .clf{flex-wrap:wrap;gap:2px 10px}.clhelp{font-size:12px;line-height:1.5}.clcmp{flex-direction:column}
+  /* 게임 화면 */
+  #scr-game{padding:4px 6px}.ghead{height:40px;gap:8px}.ghead .btn{padding:6px 10px;font-size:13px}#gtitle{font-size:15px}#bfbar{display:none}
+  #hud{font-size:13px;padding:4px 10px;min-height:28px}#stage{height:calc(100dvh - 50px);border-radius:12px}
+  .mission{font-size:14px;padding:5px 10px;border-bottom-width:2px}.mission .big{font-size:22px}.mno{font-size:12px}.legend{font-size:14px;padding:4px;gap:12px}
+  .fmg .field{align-items:flex-start}.icons{gap:10px;padding:10px}.note{font-size:13px;line-height:1.5;padding:8px 10px;max-width:250px}.fmwrap{gap:12px;padding:8px;align-items:flex-start}.fm{min-width:0;padding:10px 12px;gap:4px}.fr{padding:3px 6px;gap:8px}.fr>label:first-child{width:86px;font-size:13px}
+  .pwrap{gap:10px}.psmall{width:130px}.pbig{width:min(430px,calc((100dvh - 150px)*1.43))}.pc{width:34px;height:34px}.ppal{gap:5px}
+  .mtxt{font-size:18px;line-height:1.6;padding:10px 14px}.exr{font-size:14px;padding:3px 10px}
+}
+@media (max-width:560px){.pcard{width:46%}.opts{justify-content:center}.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.wtabs button{flex-basis:30%}}
 </style>
 </head>
 <body>
@@ -595,8 +659,8 @@ async function fileReconnect(){if(!FH||fileOK)return;try{if(await FH.requestPerm
 function backupDownload(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}));a.download='놀이학교_백업_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 function backupImport(){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
   inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!validDB(d))throw 0;
-    if(confirm('이 파일의 기록으로 바꿀까요?\n(지금 화면의 기록은 파일의 기록으로 덮어써요)')){adopt(d);save();toast('📥 기록을 불러왔어요');}}catch(e){alert('놀이학교 기록 파일이 아니에요.');}};inp.click();}
-function renderStore(){const b=$('#store');if(!b)return;
+    if(confirm('이 파일의 기록으로 바꿀까요?\n(지금 화면의 기록은 파일의 기록으로 덮어써요)')){adopt(d);DB.profiles.forEach(p=>{p.at=Date.now();});save();toast('📥 기록을 불러왔어요');}}catch(e){alert('놀이학교 기록 파일이 아니에요.');}};inp.click();}
+function renderStore0(){const b=$('#store');if(!b)return;
   b.innerHTML=`<div class="stxt">${fileOK?`💾 <b>저장 파일 연결됨</b> (${esc(FH.name)}) — 단계를 끝낼 때마다 이 파일에도 저장돼요`:FH?`💾 저장 파일(${esc(FH.name)})은 <b>시작하기</b>를 누르고 「허용」을 누르면 다시 연결돼요`:'기록은 이 브라우저 안에 자동 저장돼요 (창을 닫거나 컴퓨터를 꺼도 남아 있어요)'}</div>
     <div class="sbtns">${fileOK?'':`<button class="mini" id="st-conn">💾 ${FH?'다른 ':''}저장 파일 연결하기</button>`}<button class="mini" id="st-down">📤 백업 내려받기</button><button class="mini" id="st-up">📥 백업 불러오기</button></div>`;
   if(!fileOK)$('#st-conn').onclick=fileConnect;$('#st-down').onclick=backupDownload;$('#st-up').onclick=backupImport;}
@@ -655,7 +719,7 @@ const RT={offs:[],ivs:[],tos:[],raf:0,alive:false,
   every(ms,f){const id=setInterval(()=>{if(this.alive)f();},ms);this.ivs.push(id);return id;},
   after(ms,f){const id=setTimeout(()=>{if(this.alive)f();},ms);this.tos.push(id);return id;},
   gen:0,
-  loop(f){let last=performance.now();const gen=++this.gen;const step=t=>{if(!this.alive||gen!==this.gen)return;const dt=Math.min(50,t-last);last=t;f(dt/16.667,dt);if(this.alive)this.raf=requestAnimationFrame(step);};this.raf=requestAnimationFrame(step);},
+  loop(f){let last=performance.now();const gen=++this.gen;const step=t=>{if(!this.alive||gen!==this.gen)return;const dt=Math.min(50,t-last);last=t;if(!PAUSED)f(dt/16.667,dt);if(this.alive)this.raf=requestAnimationFrame(step);};this.raf=requestAnimationFrame(step);},
   start(){this.stop();this.alive=true;},
   stop(){this.alive=false;this.gen++;this.offs.forEach(f=>f());this.offs=[];this.ivs.forEach(clearInterval);this.ivs=[];this.tos.forEach(clearTimeout);this.tos=[];cancelAnimationFrame(this.raf);}
 };
@@ -964,7 +1028,7 @@ ENG.path=(st,cfg,diff)=>{
     ctx.fillStyle='#000';ctx.textAlign='center';ctx.textBaseline='middle';const e=cor[cor.length-1];ctx.font=`${Math.max(40,wd*.9)}px "Segoe UI Emoji",sans-serif`;ctx.fillText('🏁',e[0],e[1]-10);
     ctx.font=`${Math.max(38,wd*.85)}px "Segoe UI Emoji",sans-serif`;ctx.fillText('🚗',pts[idx].x,pts[idx].y);
     if(!drag){ctx.strokeStyle='#ffd400';ctx.lineWidth=4;ctx.beginPath();ctx.arc(pts[idx].x,pts[idx].y,Math.max(34,wd*.7)+Math.sin(Date.now()/200)*4,0,7);ctx.stroke();}
-    ctx.fillStyle='#234';ctx.font='bold 20px "Malgun Gothic",sans-serif';ctx.fillText('자동차를 마우스로 꾹 누른 채로, 길을 따라 🏁 까지 끌고 가요!',W/2,26);});};
+    ctx.fillStyle='#234';ctx.font='bold 20px "Malgun Gothic",sans-serif';ctx.fillText(TOUCH?'자동차를 손가락으로 꾹 누른 채로, 길을 따라 🏁 까지 끌고 가요!':'자동차를 마우스로 꾹 누른 채로, 길을 따라 🏁 까지 끌고 가요!',W/2,26);});};
 
 /* ================= 마우스: 웹 서핑 ================= */
 ENG.web=(st,cfg,diff,lang)=>{
@@ -1041,7 +1105,7 @@ const mvx=k=>((k.KeyD||k.ArrowRight)?1:0)-((k.KeyA||k.ArrowLeft)?1:0);
 const mvy=k=>((k.KeyS||k.ArrowDown)?1:0)-((k.KeyW||k.ArrowUp)?1:0);
 const feKey=e=>String(e).replace(/\uFE0F/g,'');
 const emo=(ctx,e,x,y,s)=>{const im=FEI[feKey(e)];if(im&&im.complete&&im.naturalWidth){ctx.drawImage(im,x-s*.56,y-s*.56,s*1.12,s*1.12);return;}ctx.fillStyle='#000';ctx.font=s+'px "Segoe UI Emoji","Apple Color Emoji",sans-serif';ctx.fillText(e,x,y);};
-const txt=(ctx,t,x,y,s,c)=>{ctx.font=`bold ${s}px "Malgun Gothic",sans-serif`;ctx.fillStyle=c||'#223';ctx.fillText(t,x,y);};
+const txt=(ctx,t,x,y,s,c)=>{t=TT(t);ctx.font=`bold ${s}px "Malgun Gothic",sans-serif`;ctx.fillStyle=c||'#223';ctx.fillText(t,x,y);};
 function rr(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
 function drawAvatar(ctx,x,y,s){const sk=skinOf(P),h=HATS[P.hat]||HATS.h_none,pet=PETS[P.pet]||PETS.p_none;
   ctx.fillStyle='#334155';ctx.fillRect(x-s*.3,y+s*.5,s*.26,s*.25);ctx.fillRect(x+s*.04,y+s*.5,s*.26,s*.25);
@@ -1053,9 +1117,9 @@ function drawAvatar(ctx,x,y,s){const sk=skinOf(P),h=HATS[P.hat]||HATS.h_none,pet
   ctx.fillStyle='#222';ctx.fillRect(x-s*.18,y-s*.38,s*.09,s*.13);ctx.fillRect(x+s*.09,y-s*.38,s*.09,s*.13);ctx.fillRect(x-s*.13,y-s*.15,s*.26,s*.05);
   if(h.e)emo(ctx,h.e,x,y-s*.72,s*.55);}
 const ARW={KeyW:'ArrowUp',KeyA:'ArrowLeft',KeyS:'ArrowDown',KeyD:'ArrowRight'};
-function drawWASD(ctx,k,x,y){[['KeyW','W',38,0],['KeyA','A',0,38],['KeyS','S',38,38],['KeyD','D',76,38]].forEach(a=>{
+function drawWASD(ctx,k,x,y){if(TOUCH)return;[['KeyW','W',38,0],['KeyA','A',0,38],['KeyS','S',38,38],['KeyD','D',76,38]].forEach(a=>{
   ctx.fillStyle=(k[a[0]]||k[ARW[a[0]]])?'#ffd400':'rgba(255,255,255,.8)';rr(ctx,x+a[2],y+a[3],34,34,6);ctx.fill();txt(ctx,a[1],x+a[2]+17,y+a[3]+18,16);});}
-function drawSpace(ctx,k,x,y,label){ctx.fillStyle=k.Space?'#ffd400':'rgba(255,255,255,.8)';rr(ctx,x,y,150,30,6);ctx.fill();txt(ctx,label,x+75,y+16,14);}
+function drawSpace(ctx,k,x,y,label){if(TOUCH)return;ctx.fillStyle=k.Space?'#ffd400':'rgba(255,255,255,.8)';rr(ctx,x,y,150,30,6);ctx.fill();txt(ctx,label,x+75,y+16,14);}
 
 /* ================= 게임: 코인 모으기 (WASD) ================= */
 ENG.coin=(st,cfg,diff)=>{
@@ -1115,7 +1179,7 @@ ENG.shoot=(st,cfg,diff)=>{
   const init=[5,4,3][diff]+BF.heart,need=Math.round([15,25,35][diff]*TR.c);let hearts=init,inv=0,kills=0,cd=0,fire=false,m={x:W/2,y:H/2-100},spT=1000,shield=0,shCd=0,pkT=10000;
   const p={x:W/2,y:H/2+130},bul=[],en=[],eb=[],picks=[];
   const B=boss?{x:W/2,y:95,r:56,hp:Math.round([25,40,60][diff]*TR.c),max:Math.round([25,40,60][diff]*TR.c),tx:W/2,ft:2500}:null;
-  RT.on(c,'pointermove',e=>{m=g.pos(e);});RT.on(c,'pointerdown',e=>{m=g.pos(e);fire=true;e.preventDefault();});RT.on(window,'pointerup',()=>{fire=false;});RT.on(c,'contextmenu',e=>e.preventDefault());
+  RT.on(c,'pointermove',e=>{m=g.pos(e);});RT.on(c,'pointerdown',e=>{m=g.pos(e);fire=true;e.preventDefault();});RT.on(window,'pointerup',e=>{if(e.pointerType!=='touch'||e.target===c)fire=false;});RT.on(c,'contextmenu',e=>e.preventDefault());
   function spawnE(){const s=rint(0,3);const big=diff===2&&!boss&&Math.random()<.25;
     en.push({x:s===0?-20:s===1?W+20:rnd(0,W),y:s===2?-20:s===3?H+20:rnd(0,H),r:big?27:18,hp:big?2:1,sp:[.7,1,1.35][diff]*(big?.7:1)*(boss?.8:1)*TR.s*BF.slow});}
   function hurt(){if(inv>0||shield>0)return;inv=80;sfx.bad();if(!BG.hit())hearts--;if(hearts<=0&&!(hearts=BG.rev()))finish(0,boss?'왕슬라임이 너무 세요! 방패(스페이스)를 써 봐요':'슬라임에게 잡혔어요! 움직이면서 쏴 봐요');}
@@ -1675,15 +1739,15 @@ function renderProfiles(){const box=$('#plist');box.innerHTML='';
   DB.profiles.forEach((p,i)=>{ensure(p);const c=el('div','pcard',`${avatarHTML(p,96)}<div class="pname">${esc(p.name)}</div><div class="pinfo">${p.grade}학년 · Lv.${lvInfo(p.xp).l} · ${rankOf(p)}</div><div class="pinfo">⭐ ${totalStars(p)} &nbsp; 💰 ${p.coins} &nbsp; 👥 ${p.subs}</div><button class="btn big go">시작하기 ▶</button><button class="edit">✏️ 이름·학년 바꾸기</button>`);
     $('.go',c).onclick=()=>login(i);$('.edit',c).onclick=()=>{editProfile(i);renderProfiles();};box.appendChild(c);});}
 function editProfile(i){const p=DB.profiles[i];const n=prompt('이름을 써 주세요',p.name);if(n&&n.trim())p.name=n.trim().slice(0,8);
-  const g=prompt('몇 학년인가요? (숫자만)',p.grade);if(g&&/^[1-6]$/.test(g.trim()))p.grade=+g.trim();save();}
-function login(i){P=ensure(DB.profiles[i]);DB.cur=i;const d=today();
+  const g=prompt('몇 학년인가요? (숫자만)',p.grade);if(g&&/^[1-6]$/.test(g.trim()))p.grade=+g.trim();p.at=Date.now();save();}
+function login0(i){P=ensure(DB.profiles[i]);DB.cur=i;const d=today();
   if(!P.days.includes(d)){P.days.push(d);P.coins+=5;setTimeout(()=>toast(`📅 오늘도 왔네요! 출석 선물 💰 +5 (지금까지 ${P.days.length}일 연습)`),400);}
   save();applyTheme(P);renderHome();show('home');fileReconnect();}
 
 /* ---------- 홈 화면 ---------- */
 function contTarget(){for(const w of [P.last?P.last.w:'T','T','M','G']){const i=STAGES[w].findIndex((s,k)=>!anyClear(w,s)&&isOpen(w,k));if(i>=0)return{w,i};}return null;}
 function seg(id,val,cb){$$('button',$(id)).forEach(b=>{b.classList.toggle('on',b.dataset.v===String(val));b.onclick=()=>cb(b.dataset.v);});}
-function renderHome(){
+function renderHome0(){
   const ri=rankIdx(P.subs),nx=RANKS[ri+1],lv=lvInfo(P.xp),ttl=(TITLES[P.title]||{}).n;
   $('#me').innerHTML=`${avatarHTML(P,72)}<div class="meinfo"><div class="mename"><span class="lvb">Lv.${lv.l}</span> ${esc(P.name)} <small>${P.grade}학년</small>${P.title!=='tt_none'&&ttl?` <span class="ttl">${ttl}</span>`:''}</div><div class="merank">${RANKS[ri][1]}</div>
     <div class="rankbar" title="경험치"><i style="width:${lv.cur/lv.need*100}%"></i></div><div class="xptxt">다음 레벨까지 경험치 ${lv.need-lv.cur}</div>
@@ -1738,13 +1802,13 @@ function renderShop(grid){const tab=P.shopTab||'theme',myLv=lvInfo(P.xp).l;
     card(tab==='skin'?`<i style="background:${skinCss(it)}"></i>`:tab==='title'?`<span class="ttl">${it.n}</span>`:(it.e||'🚫'),it,id,own,P[tab]===id,()=>{P[tab]=id;});});}
 
 /* ---------- 단계 시작/끝 ---------- */
-function openStage(w,i){const s=STAGES[w][i];CUR={w,i,st:s};const how=s.how||(s.cfg.story?HOW.story:s.cfg.boss?HOW.boss:HOW[s.type]);
+function openStage0(w,i){const s=STAGES[w][i];CUR={w,i,st:s};const how=s.how||(s.cfg.story?HOW.story:s.cfg.boss?HOW.boss:HOW[s.type]);
   modal(`<div class="mtitle">${s.icon} ${s.name}</div><div class="mhow">${how}</div>${w==='T'?`<div class="mnote">타자 글자: <b>${P.lang==='ko'?'한글':'English'}</b></div>`:''}
     <div class="mnote">난이도를 골라요 <small>(난이도마다 별을 따로 모아요)</small></div><div class="seg" id="mdiff"><button data-v="0">😊 쉬움</button><button data-v="1">🙂 보통</button><button data-v="2">😎 어려움</button></div><div class="mnote" id="mbest"></div>${bfLine(buffs(P))}
     <div class="mbtns"><button class="btn ghost" id="mcancel">닫기</button><button class="btn big" id="mgo">시작! ▶</button></div>`);
   const sd=()=>{seg('#mdiff',P.diff,v=>{P.diff=+v;save();sd();});const b=starsOf(w,s);$('#mbest').innerHTML=b?`이 난이도 최고 기록: <b style="color:#f59e0b">${'★'.repeat(b)}</b>`:'이 난이도는 아직 안 깼어요';};sd();
   $('#mcancel').onclick=()=>{closeModal();renderHome();};$('#mgo').onclick=()=>{closeModal();startStage();};}
-function startStage(){const{w,i,st:s}=CUR;P.last={w,i};P.world=w;save();show('game');const t=s.tier||0;TR={t,s:1+.15*t,c:1+.2*t,z:1-.07*t};
+function startStage0(){const{w,i,st:s}=CUR;P.last={w,i};P.world=w;save();show('game');const t=s.tier||0;TR={t,s:1+.15*t,c:1+.2*t,z:1-.07*t};
   $('#gtitle').innerHTML=`${s.icon} ${s.name} <small>${DIFFN[P.diff]}</small>`;const stage=$('#stage');stage.innerHTML='';hudTxt=null;setHud('');
   BF=buffs(P);BG=mkGuard();checkSets();showBF();RT.start();ENG[s.type](stage,s.cfg||{},P.diff,P.lang);}
 function finish(stars,msg){if(!RT.alive)return;RT.stop();stars=clamp(Math.round(stars)||0,0,3);const{w,i,st:s}=CUR,key=skey(w,s),prev=P.stars[key]||0,first=!anyClear(w,s),r0=rankIdx(P.subs),l0=lvInfo(P.xp).l,mult=(1+(s.tier||0)*.4)*(s.cfg.rw||1);let coins=0,subs=0,lvBonus=0,lucky=false;
@@ -2152,7 +2216,7 @@ ENG.wins=(st,cfg,diff)=>{
   let seq=[['move','min','max','close'],['move','resize','min','max','move','close'],['move','resize','max','min','resize','move','close']][diff].slice();
   for(let i=0;i<Math.min(2,TR.t);i++)seq.splice(1,0,i%2?'resize':'move');
   seq=seq.flatMap(s=>s==='min'?['min','restore']:s==='max'?['max','unmax']:[s]);
-  let k=0,mist=0,maxd=false,G=null,drag=null,R={x:70,y:50,w:360,h:250};
+  let k=0,mist=0,maxd=false,G=null,drag=null,R=(sm=>({x:sm?30:70,y:sm?10:50,w:Math.min(360,Math.round(field.clientWidth*.44)),h:Math.min(250,Math.round((field.clientHeight-48)*.62))}))(field.clientHeight<420);
   const w=el('div','win2',`<div class="w2t"><span>🎨 그림판</span><div class="w2b"><button class="bmin" title="최소화">—</button><button class="bmax" title="최대화">□</button><button class="bx" title="닫기">✕</button></div></div><div class="w2c"><div>${ic('🖌️')}</div>창을 마음대로 다뤄 봐요!</div><div class="w2r" title="여기를 끌어서 크기 바꾸기">◢</div>`);
   field.appendChild(w);const goal=el('div','wgoal');field.appendChild(goal);
   const put=()=>Object.assign(w.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px'});put();
@@ -2618,9 +2682,291 @@ function drawAvatar(ctx,x,y,s,o){const p=P,sk=skinOf(p),U=s/100,T=performance.no
   if(hand){const a=p.hand==='n_hour'?(Math.floor(T/1.5)%2)*Math.PI:0;item(hand,p.hand,X(6),Y(94)+bob(p.hand),40*U,a);}
   if(pet){const py=rk==='sit'?152:rk==='stand'?132:112,fx=p.pet==='p_fairy'?Math.sin(T*2.6)*8*U:0,fy=p.pet==='p_fairy'?-Math.abs(Math.cos(T*2.6))*10*U:0;
     ctx.save();if(p.pet==='p_ghost')ctx.globalAlpha=.7+.3*Math.sin(T*3);item(pet,p.pet,X(118)+fx,Y0(py)+bob(p.pet)+fy,44*U,p.pet==='p_mermaid'?Math.sin(T*4)*.17:0);ctx.restore();}}
+/* ====================================================================
+   확장팩 5 (v3): 온라인 저장 — GitHub 비공개 저장소에 기록을 올려서 어느 기기에서든 이어서 해요
+   · 토큰은 이 파일에 들어 있지 않아요. 기기마다 부모님이 한 번 연결하면 그 브라우저에만 저장돼요.
+   · 연결하지 않으면 v2 와 똑같이 동작해요 (이 브라우저 저장 + 백업 파일).
+   ==================================================================== */
+const CLOUD_KEY='kidsPcSchool_cloud',CLOUD_FILE='nolee_save.json';
+let CL=null,clSha=null,clKnown=false,clBase=null,clState='off',clMsg='',clT=0,clDirty=false,clP=null,clAgain=false,clLast=0,clPullAt=0,clLogin=false;
+const b64enc=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b);};
+const b64dec=s=>{const b=atob(String(s).replace(/\s/g,'')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u);};
+const clApi=p=>'https://api.github.com/repos/'+CL.repo+p;
+const clHead=()=>({Authorization:'Bearer '+CL.token,Accept:'application/vnd.github+json'});
+const clFail=st=>Object.assign(new Error('cloud '+st),{st});
+const clSnap=()=>DB.profiles.map(p=>JSON.stringify(p));
+function clSetBase(a){clBase=a;try{if(a)localStorage.setItem(CLOUD_KEY+'Base',JSON.stringify(a));else localStorage.removeItem(CLOUD_KEY+'Base');}catch(e){}}
+const clKeepLocal=()=>{const s=JSON.stringify(DB);try{localStorage.setItem(SAVE_KEY,s);}catch(e){}IDB.set('db',s);};   // 시간은 안 바꾸고 이 기기에만 적어 둠
+
+/* ---------- 저장소와 주고받기 ---------- */
+async function clGet(){const r=await fetch(clApi('/contents/'+CLOUD_FILE),{headers:clHead(),cache:'no-store'});
+  if(r.status===404)return{sha:null,db:null};if(!r.ok)throw clFail(r.status);
+  const j=await r.json();let db=null;try{db=JSON.parse(b64dec(j.content||''));}catch(e){}
+  if(!validDB(db))throw clFail('bad');return{sha:j.sha,db};}
+async function clPut(keep){const snap=clSnap(),body={message:'놀이학교 기록 저장',content:b64enc(JSON.stringify(DB,null,1))};if(clSha)body.sha=clSha;
+  const r=await fetch(clApi('/contents/'+CLOUD_FILE),{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},clHead()),body:JSON.stringify(body),keepalive:!!keep});
+  if(r.status===409||r.status===422)return false;if(!r.ok)throw clFail(r.status);   // 409·422 = 그 사이 다른 기기가 먼저 저장함
+  const j=await r.json();clSha=j.content.sha;clSetBase(snap);return true;}
+
+/* ---------- 합치기: 아이(프로필)마다 따로 봐요 ---------- */
+const pScore=p=>totalStars(p)*1000+(p.subs||0)+(p.xp||0);
+const uni=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
+function pMerge(w,l){   // 두 기기에서 따로 진행했을 때: 최신 쪽(w)을 바탕으로 별·아이템·경험치를 잃지 않게 합쳐요
+  const o=JSON.parse(JSON.stringify(w)),mx=k=>{if(w[k]!=null||l[k]!=null)o[k]=Math.max(w[k]||0,l[k]||0);},un=k=>{if(w[k]||l[k])o[k]=uni(w[k],l[k]);};
+  Object.keys(l.stars||{}).forEach(k=>{o.stars[k]=Math.max(o.stars[k]||0,l.stars[k]);});
+  ['owned','ach','days','dex','setsDone'].forEach(un);['xp','subs','rivalWins'].forEach(mx);
+  (l.custom||[]).forEach(c=>{o.custom=o.custom||[];if(!o.custom.some(x=>x.id===c.id)&&o.custom.length<20)o.custom.push(c);});
+  if(l.petXp){o.petXp=o.petXp||{};Object.keys(l.petXp).forEach(k=>{o.petXp[k]=Math.max(o.petXp[k]||0,l.petXp[k]);});}
+  if(l.chest&&(!o.chest||(l.chest.n||0)>(o.chest.n||0)))o.chest=l.chest;if(l.hard3)o.hard3=true;
+  if(JSON.stringify(o)===JSON.stringify(w))return w;o.at=Math.max(w.at||0,l.at||0)+1;return o;}
+function clMerge(R){let took=false,hold=false;const nb=[],at=(p,d)=>p.at||d.savedAt||0,n=Math.max(DB.profiles.length,R.profiles.length);
+  for(let i=0;i<n;i++){const a=DB.profiles[i],b=R.profiles[i],base=clBase&&clBase[i];
+    if(!b){nb[i]=null;continue;}const jb=JSON.stringify(b);nb[i]=jb;
+    if(!a){DB.profiles[i]=b;took=true;continue;}
+    const ja=JSON.stringify(a);if(ja===jb)continue;
+    let x;
+    if(base&&ja===base)x=b;                                  // 이 기기는 그대로, 온라인만 바뀜 → 온라인 것
+    else if(base&&jb===base)continue;                        // 온라인은 그대로, 이 기기만 바뀜 → 올리기
+    else{const ta=at(a,DB),tb=at(b,R),rw=tb>ta||(tb===ta&&pScore(b)>=pScore(a));   // 둘 다 바뀜
+      x=base?(rw?pMerge(b,a):pMerge(a,b)):(rw?b:a);}         // (처음 만나는 기기는 최신 것만)
+    if(x===a)continue;
+    if(a===P){if(RT.alive){hold=true;nb[i]=base||null;continue;}   // 게임 중에는 바꾸지 않고 끝난 뒤에
+      DB.profiles[i]=x;P=ensure(x);took=true;renderHome();applyTheme(P);}
+    else{DB.profiles[i]=x;took=true;}}
+  clSetBase(nb);if(took){clKeepLocal();if(!P)renderProfiles();}return hold;}
+
+/* ---------- 맞추기(동기화) ---------- */
+function clSet(s,m){clState=s;clMsg=m||'';renderStore();clChip();}
+function clErr(e){const s=e&&e.st;return !s?'인터넷 연결이 안 돼요':s===401?'토큰이 틀리거나 기간이 끝났어요. 부모님이 다시 연결해 주세요':s===403?'권한이 없어요 (토큰의 Contents 「Read and write」 권한을 확인해요)'
+  :s===404?'저장소를 찾을 수 없어요 (이름과 토큰이 고른 저장소를 확인해요)':s==='bad'?'온라인 기록 파일을 읽을 수 없어요':s==='busy'?'다른 기기와 동시에 저장하고 있어요. 곧 다시 해 볼게요':'온라인 저장에 문제가 생겼어요 ('+s+')';}
+function clSchedule(ms){if(!CL)return;clDirty=true;clearTimeout(clT);clT=setTimeout(()=>clSync(false),ms==null?4000:ms);}
+function clSync(pull){if(!CL)return Promise.resolve();if(clP){clAgain=true;return clP;}
+  clearTimeout(clT);clDirty=false;
+  clP=(async()=>{clSet('sync');
+    try{let need=pull||!clKnown,hold=false;
+      for(let k=0;;k++){
+        if(need){const g=await clGet();clSha=g.sha;clKnown=true;clPullAt=Date.now();if(g.db)hold=clMerge(g.db);else clSetBase(null);}
+        if(hold)break;const cur=clSnap();
+        if(clBase&&cur.length===clBase.length&&cur.every((s,i)=>s===clBase[i]))break;   // 온라인과 같음
+        if(await clPut())break;if(k>=3)throw clFail('busy');need=true;}
+      clLast=Date.now();clSet('ok');if(hold)clSchedule(15000);}
+    catch(e){clSet('err',clErr(e));if(e.st!==401&&e.st!==404){clDirty=true;clearTimeout(clT);clT=setTimeout(()=>clSync(false),60000);}}
+    finally{clP=null;if(clAgain){clAgain=false;clSchedule(500);}}})();
+  return clP;}
+function clFlush(){if(!CL||!clDirty||clP||!clKnown)return;clearTimeout(clT);clDirty=false;clPut(true).catch(()=>{});}   // 창을 닫을 때 마지막 저장
+
+/* ---------- 원래 함수에 연결 ---------- */
+function save(){DB.savedAt=Date.now();if(P)P.at=DB.savedAt;const s=JSON.stringify(DB);try{localStorage.setItem(SAVE_KEY,s);}catch(e){}IDB.set('db',s);clearTimeout(fileT);fileT=setTimeout(fileWrite,300);
+  clSchedule(RT.alive?4000:800);}
+function login(i){if(!CL||Date.now()-clPullAt<5000)return login0(i);if(clLogin)return;clLogin=true;toast('☁️ 온라인 기록을 확인하고 있어요…');
+  Promise.race([clSync(true),new Promise(r=>setTimeout(r,4000))]).then(()=>{clLogin=false;login0(i);});}   // 시작하기 전에 최신 기록 받아 오기 (4초 넘으면 그냥 시작)
+function renderStore(){renderStore0();const b=$('#store');if(!b)return;const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
+  const row=el('div','clrow '+clState,CL?`<div class="stxt">${clState==='err'?`⚠️ <b>온라인 저장</b> (${esc(CL.repo)}): ${esc(clMsg)}<br><small>기록은 이 기기에 안전하게 저장되고 있어요. 연결되면 자동으로 올라가요.</small>`
+      :`☁️ <b>온라인 저장 연결됨</b> (${esc(CL.repo)}) — ${clState==='sync'?'맞추는 중…':clLast?`${hm(clLast)} 에 맞췄어요 ✓`:'준비 중…'}`}</div>
+      <div class="sbtns"><button class="mini" id="cl-now">🔄 지금 맞추기</button><button class="mini" id="cl-code">🔗 다른 기기 연결 코드</button><button class="mini" id="cl-off">연결 끊기</button>${clState==='err'?'<button class="mini" id="cl-re">☁️ 다시 연결하기</button>':''}</div>`
+    :`<div class="stxt">☁️ <b>온라인 저장</b>을 연결하면 집·학교·할머니 댁 어디서든 같은 기록으로 이어서 할 수 있어요</div><div class="sbtns"><button class="mini" id="cl-on">☁️ 온라인 저장 연결하기 (부모님용)</button></div>`);
+  b.appendChild(row);const on=(id,f)=>{const x=$(id,row);if(x)x.onclick=f;};
+  on('#cl-on',clOpen);on('#cl-re',clOpen);on('#cl-now',()=>clSync(true));on('#cl-code',clShowCode);
+  if(window.storeExtra)storeExtra(b);
+  on('#cl-off',()=>{if(!confirm('이 기기에서 온라인 저장 연결을 끊을까요?\n(이 기기의 기록과 온라인 기록은 지워지지 않아요)'))return;localStorage.removeItem(CLOUD_KEY);clSetBase(null);CL=null;clSha=null;clKnown=false;clearTimeout(clT);clSet('off');});}
+function clChip(){const c=$('#cloudst');if(!c)return;c.className=CL?clState:'off';c.textContent=!CL?'':clState==='ok'?'☁️ ✓':clState==='sync'?'☁️ …':clState==='err'?'☁️ ⚠️':'☁️';
+  c.title=!CL?'':clState==='err'?'온라인 저장: '+clMsg+' (기록은 이 기기에 저장되고 있어요)':'온라인 저장 연결됨';}
+
+/* ---------- 연결하기 (부모님용) ---------- */
+const clCode=()=>'NS1.'+b64enc(JSON.stringify({r:CL.repo,t:CL.token}));
+function clShowCode(){modal(`<div class="mtitle">🔗 다른 기기 연결 코드</div><div class="clhelp">다른 컴퓨터에서 게임을 열고 「☁️ 온라인 저장 연결하기」→「연결 코드」칸에 붙여넣으면 바로 연결돼요.<br><b style="color:#dc2626">이 코드는 비밀번호와 같아요.</b> 가족 말고는 보여 주지 마세요.</div>
+    <input class="clin" id="cl-cv" readonly value="${clCode()}"><div class="mbtns"><button class="btn ghost" id="mcancel">닫기</button><button class="btn big" id="cl-cp">📋 복사하기</button></div>`);
+  const v=$('#cl-cv');v.onfocus=()=>v.select();$('#mcancel').onclick=closeModal;
+  $('#cl-cp').onclick=()=>{v.select();try{if(navigator.clipboard)navigator.clipboard.writeText(v.value);else document.execCommand('copy');toast('📋 복사했어요');}catch(e){toast('위 글자를 직접 복사해 주세요');}};}
+function clOpen(){modal(`<div class="mtitle">☁️ 온라인 저장 연결 <small>(부모님용)</small></div>
+    <div class="clhelp">GitHub 의 <b>비공개(Private) 저장소</b>에 기록 파일(${CLOUD_FILE})을 저장해요.<br>① github.com 에서 비공개 저장소 만들기 (Add a README 체크)<br>② Settings → Developer settings → Fine-grained tokens 에서<br>&nbsp;&nbsp;&nbsp;「Only select repositories」로 그 저장소만 고르고 <b>Contents: Read and write</b> 로 토큰 만들기<br>③ 아래에 적고 연결하기 — 토큰은 <b>이 브라우저에만</b> 저장돼요 (공용 컴퓨터에서는 연결하지 마세요)</div>
+    <label class="clf"><span>저장소</span><input class="clin" id="cl-repo" type="text" placeholder="내아이디/저장소이름" autocomplete="off" spellcheck="false" value="${CL?esc(CL.repo):''}"></label>
+    <label class="clf"><span>토큰</span><input class="clin" id="cl-tok" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+    <label class="clf"><span>또는 연결 코드</span><input class="clin" id="cl-cd" type="text" placeholder="다른 기기에서 복사한 코드 (NS1.…)" autocomplete="off" spellcheck="false"></label>
+    <div class="mnote" id="cl-msg"></div><div class="mbtns"><button class="btn ghost" id="mcancel">닫기</button><button class="btn big" id="cl-go">연결하기</button></div>`);
+  $('#mcancel').onclick=closeModal;
+  $('#cl-go').onclick=async()=>{const msg=$('#cl-msg'),go=$('#cl-go');let repo=$('#cl-repo').value.trim(),tok=$('#cl-tok').value.trim();const cd=$('#cl-cd').value.trim();
+    if(cd){try{const o=JSON.parse(b64dec(cd.replace(/^NS1\./,'')));repo=o.r;tok=o.t;}catch(e){msg.textContent='연결 코드가 올바르지 않아요';return;}}
+    repo=String(repo||'').replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/^\/+|\/+$/g,'');
+    if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){msg.textContent='저장소는 「내아이디/저장소이름」처럼 적어요';return;}if(!tok){msg.textContent='토큰을 적어 주세요';return;}
+    go.disabled=true;msg.textContent='연결하는 중…';
+    try{await clConnect(repo,tok);closeModal();toast('☁️ 온라인 저장을 연결했어요!');}
+    catch(e){if(document.body.contains(msg)){msg.textContent=e.st==='cancel'?'연결하지 않았어요':'연결 실패: '+clErr(e);go.disabled=false;}}};}
+const clBlank=d=>d.profiles.every(p=>totalStars(p)===0&&!(p.xp>0));
+function clChoose(R){return new Promise(res=>{const col=(d,t)=>`<div class="clcol"><b>${t}</b>${d.profiles.map(p=>`<div>${esc(p.name)} · Lv.${lvInfo(p.xp==null?p.subs:p.xp).l} · ⭐ ${totalStars(p)} · 💰 ${p.coins||0}</div>`).join('')}<small>${d.savedAt?new Date(d.savedAt).toLocaleString():''}</small></div>`;
+  modal(`<div class="mtitle">어느 기록으로 할까요?</div><div class="clhelp">이 기기와 온라인에 <b>서로 다른 기록</b>이 있어요. 계속 쓸 기록을 골라요.<br><small>고르지 않은 쪽 기록은 없어져요. (온라인 기록은 GitHub 저장소의 History 에서 옛 것을 되찾을 수 있어요)</small></div>
+    <div class="clcmp">${col(DB,'📱 이 기기 기록')}${col(R,'☁️ 온라인 기록')}</div>
+    <div class="mbtns"><button class="btn ghost" id="cc-x">취소</button><button class="btn" id="cc-l">📱 이 기기 기록 올리기</button><button class="btn big" id="cc-r">☁️ 온라인 기록 쓰기</button></div>`);
+  $('#cc-x').onclick=()=>res('cancel');$('#cc-l').onclick=()=>res('local');$('#cc-r').onclick=()=>res('remote');});}
+async function clConnect(repo,token){const old=CL,oldSha=clSha,oldKnown=clKnown;clearTimeout(clT);CL={repo,token};
+  try{const r=await fetch(clApi(''),{headers:clHead(),cache:'no-store'});if(!r.ok)throw clFail(r.status);const info=await r.json();
+    if(info.private===false&&!confirm('⚠️ 이 저장소는 「공개(Public)」예요!\n아이 이름이 들어간 기록을 누구나 볼 수 있어요.\n비공개(Private) 저장소로 바꾼 다음 연결하는 것을 권해요.\n\n그래도 연결할까요?'))throw clFail('cancel');
+    const g=await clGet();clSha=g.sha;clKnown=true;clPullAt=Date.now();let use='local';
+    if(g.db){if(clBlank(DB))use='remote';
+      else if(!clBlank(g.db)&&JSON.stringify(g.db.profiles)!==JSON.stringify(DB.profiles)){use=await clChoose(g.db);if(use==='cancel')throw clFail('cancel');}}
+    if(use==='remote'){DB.profiles=g.db.profiles;P=null;clSetBase(g.db.profiles.map(p=>JSON.stringify(p)));clKeepLocal();renderProfiles();}
+    else{const t=Date.now();DB.profiles.forEach(p=>{p.at=t;});DB.savedAt=t;clKeepLocal();clSetBase(null);if(!(await clPut()))throw clFail('busy');}
+    localStorage.setItem(CLOUD_KEY,JSON.stringify(CL));clLast=Date.now();clSet('ok');}
+  catch(e){CL=old;clSha=oldSha;clKnown=oldKnown;clChip();throw e;}}
+
+function cloudInit(){try{CL=JSON.parse(localStorage.getItem(CLOUD_KEY));}catch(e){CL=null;}if(!CL||!CL.repo||!CL.token)CL=null;
+  try{clBase=JSON.parse(localStorage.getItem(CLOUD_KEY+'Base'));}catch(e){clBase=null;}if(!Array.isArray(clBase))clBase=null;
+  document.body.appendChild(el('div','','')).id='cloudst';renderStore();clChip();if(CL)clSync(true);
+  addEventListener('online',()=>{if(CL)clSync(true);});addEventListener('pagehide',clFlush);
+  document.addEventListener('visibilitychange',()=>{if(!CL)return;if(document.visibilityState==='hidden')clFlush();else if(Date.now()-clPullAt>60000)clSync(true);});
+  $('#b-switch').addEventListener('click',()=>{if(CL)clSync(true);});}
+/* ====================================================================
+   확장팩 6 (v4): 터치 모드 — 폰·태블릿으로 열면 자동으로 켜져요 (같은 주소 · 같은 기록 · 같은 온라인 저장)
+   · 컴퓨터에서는 v3 와 똑같이 동작해요.
+   · 주소 끝에 ?touch=1 / ?touch=0 을 붙이거나 처음 화면 아래에서 켜고 끌 수 있어요.
+   ==================================================================== */
+const TOUCH_KEY='kidsPcSchool_touch';
+const TOUCH=(()=>{const q=/[?&]touch=([01])/.exec(location.search);if(q){try{localStorage.setItem(TOUCH_KEY,q[1]);}catch(e){}}
+  let v=null;try{v=localStorage.getItem(TOUCH_KEY);}catch(e){}
+  return v==='1'?true:v==='0'?false:!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);})();
+let KBD=false,PAUSED=false,touchT=false,rotWait=false;   // KBD = 진짜 키보드가 연결돼 있음(태블릿+블루투스 키보드)
+if(TOUCH)document.body.classList.add('touch');
+
+/* ---------- 컴퓨터 전용 단계: 폰에는 없는 동작(타자, Ctrl·Shift, 복사·붙여넣기) ---------- */
+const PC_TYPE={multisel:1,seltext:1},KB_TYPE={drill:1,rain:1,mole:1,words:1,race:1,chat:1,test:1};
+const pcOnly=s=>TOUCH&&!!s&&(!!PC_TYPE[s.type]||(!!KB_TYPE[s.type]&&!KBD));
+/* 컴퓨터 전용 단계는 건너뛰어도 다음 단계가 열려요 (별은 컴퓨터에서 딸 수 있게 남겨 둠) */
+function isOpen(w,i){if(P.unlockAll||i===0)return true;const a=STAGES[w];
+  if(a[i-1].ch===a[i].ch)return anyClear(w,a[i-1])||(pcOnly(a[i-1])&&isOpen(w,i-1));
+  const pc=a.filter(x=>x.ch===a[i-1].ch&&!x.nw);return pc.filter(x=>anyClear(w,x)).length>=Math.ceil(pc.length/2);}
+function contTarget(){for(const w of [P.last?P.last.w:'T','T','M','G']){const i=STAGES[w].findIndex((s,k)=>!anyClear(w,s)&&!pcOnly(s)&&isOpen(w,k));if(i>=0)return{w,i};}return null;}
+const PC_MSG='💻 이 단계는 컴퓨터(키보드·마우스)에서 할 수 있어요!';
+function renderHome(){if(TOUCH&&!KBD&&P.world==='T'&&!touchT)P.world='M';   // 폰에서는 마우스(터치) 놀이터부터 보여 줘요
+  renderHome0();if(!TOUCH)return;const w=P.world,tb=$$('#wtabs button')[0];
+  if(tb&&!KBD&&!tb.querySelector('.pcm'))tb.insertAdjacentHTML('beforeend',' <span class="pcm">💻</span>');
+  if(STAGES[w])$$('#grid .card').forEach((c,i)=>{const s=STAGES[w][i];if(!pcOnly(s))return;c.classList.add('pconly');c.classList.remove('lock');
+    const te=$('.te',c),tg=$('.tag',c);if(te)te.textContent='💻';if(tg)tg.textContent='컴퓨터에서 해요';c.onclick=()=>toast(PC_MSG);});}
+function openStage(w,i){const a=STAGES[w];let j=i;while(j<a.length&&pcOnly(a[j]))j++;
+  if(j<a.length&&isOpen(w,j))return openStage0(w,j);toast(PC_MSG);closeModal();renderHome();show('home');}
+
+/* ---------- 가로 화면: 폰을 세로로 들면 게임을 잠깐 멈추고 돌려 달라고 해요 ---------- */
+const needLand=()=>TOUCH&&innerHeight>innerWidth&&innerWidth<700;
+function showRot(on){let r=$('#rot');if(!r){if(!on)return;r=el('div','','<div><span class="ri">📱 ↪️</span><p>폰을 <b>옆으로</b> 돌려 주세요!</p><button class="btn ghost" id="rot-x">그만하기</button></div>');r.id='rot';document.body.appendChild(r);
+    $('#rot-x').onclick=()=>{rotWait=false;PAUSED=false;RT.stop();showRot(false);closeModal();if(P){renderHome();show('home');}};}
+  r.classList.toggle('on',!!on);}
+function startStage(){if(needLand()){rotWait=true;showRot(true);return;}rotWait=false;PAUSED=false;showRot(false);startStage0();if(TOUCH)padSetup(CUR.st);}
+function rotCheck(){if(!TOUCH)return;if(rotWait){if(!needLand())startStage();return;}PAUSED=RT.alive&&needLand();showRot(PAUSED);}
+addEventListener('resize',rotCheck);addEventListener('orientationchange',()=>setTimeout(rotCheck,250));
+
+/* ---------- 전체 화면 · 터치 모드 켜고 끄기 ---------- */
+function fsGo(){const d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen();return;}
+  const p=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):null;
+  if(p&&p.then)p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}
+function storeExtra(b){const v=(()=>{try{return localStorage.getItem(TOUCH_KEY);}catch(e){return null;}})(),cur=v==='1'?'1':v==='0'?'0':'';
+  const row=el('div','clrow',`<div class="stxt">📱 <b>터치 모드</b> (폰·태블릿용 조작 버튼과 화면 배치) — 지금: <b>${TOUCH?'켜짐':'꺼짐'}</b></div>
+    <div class="sbtns">${[['','자동'],['1','항상 켜기'],['0','항상 끄기']].map(o=>`<button class="mini tmode${o[0]===cur?' on':''}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`);
+  b.appendChild(row);$$('.tmode',row).forEach(x=>x.onclick=()=>{try{if(x.dataset.v)localStorage.setItem(TOUCH_KEY,x.dataset.v);else localStorage.removeItem(TOUCH_KEY);}catch(e){}
+    location.href=location.pathname+location.hash;});}
+function touchInit(){if(!TOUCH)return;
+  if(document.fullscreenEnabled){const mk=()=>{const b=el('button','mini fsb','⛶ 전체 화면');b.onclick=fsGo;return b;};
+    const row=$$('.opts .optrow');if(row.length)row[row.length-1].appendChild(mk());const gh=$('.ghead');if(gh)gh.insertBefore(mk(),$('#hud'));}
+  $('#wtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b===$$('#wtabs button')[0])touchT=true;},true);
+  addEventListener('keydown',e=>{if(KBD||!e.isTrusted||!/^Key[A-Z]$/.test(e.code||''))return;KBD=true;toast('⌨️ 키보드가 연결됐어요! 키보드 마을도 할 수 있어요');
+    if(P&&$('#scr-home').classList.contains('on'))renderHome();},true);
+  const rs=RT.stop.bind(RT);RT.stop=function(){rs();padClear();PAUSED=false;if(!rotWait)showRot(false);};
+  touchTexts();touchGestures();}
+/* ---------- 화면 조작 버튼: 누르면 키보드를 누른 것처럼 게임에 알려 줘요 (게임 코드는 그대로) ---------- */
+function vkey(code,down,rep){document.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,key:code,bubbles:true,cancelable:true,repeat:!!rep}));}
+const WASD=['KeyW','KeyA','KeyS','KeyD'],ARW4=['ArrowUp','ArrowLeft','ArrowDown','ArrowRight'];   // 위·왼쪽·아래·오른쪽
+function mkJoy(side,codes,o){const j=el('div','vjoy '+side,'<i></i>'),nub=j.firstChild;let held=new Set(),pid=null,iv=0;
+  const setKeys=ns=>{held.forEach(c=>{if(!ns.has(c))vkey(c,false);});ns.forEach(c=>{if(!held.has(c))vkey(c,true);});held=ns;};
+  const upd=e=>{const r=j.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),ns=new Set();
+    if(d>r.width*.13){if(o.four){if(Math.abs(dx)>Math.abs(dy))ns.add(codes[dx<0?1:3]);else ns.add(codes[dy<0?0:2]);}
+      else{const c=dx/d,s=dy/d;if(c>.38)ns.add(codes[3]);if(c<-.38)ns.add(codes[1]);if(s>.38)ns.add(codes[2]);if(s<-.38)ns.add(codes[0]);}}
+    const m=Math.min(d,r.width*.32);nub.style.transform=`translate(${d?dx/d*m:0}px,${d?dy/d*m:0}px)`;setKeys(ns);};
+  const end=()=>{pid=null;clearInterval(iv);nub.style.transform='';setKeys(new Set());};
+  j.onpointerdown=e=>{e.preventDefault();pid=e.pointerId;try{j.setPointerCapture(pid);}catch(x){}upd(e);
+    if(o.rep){clearInterval(iv);iv=setInterval(()=>held.forEach(c=>vkey(c,true,true)),o.rep);}};   // 칸으로 걷는 게임은 누르고 있으면 계속 걸어요
+  j.onpointermove=e=>{if(e.pointerId===pid)upd(e);};j.onpointerup=j.onpointercancel=e=>{if(e.pointerId===pid)end();};j._off=end;return j;}
+function mkBtn(code,label,cls){const b=el('button','vbtn '+(cls||''),ic(label)||label);let on=false;
+  b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(x){}if(on)return;on=true;b.classList.add('on');vkey(code,true);};
+  b._off=b.onpointerup=b.onpointercancel=()=>{if(!on)return;on=false;b.classList.remove('on');vkey(code,false);};return b;}
+function padSpec(s){const d=P.diff,B=(c,l,k)=>[c,l,k];
+  switch(s.type){
+    case 'coin':case 'sneak':return{L:{joy:WASD}};
+    case 'island':return{L:{joy:WASD,four:1},R:[B('Space','⛏️','big')]};
+    case 'maze':return{L:{joy:WASD,four:1,rep:110}};
+    case 'mine':return{L:{joy:WASD,four:1,rep:125},R:d>0?[B('Digit1','⛏️'),B('Digit2','🪓')].concat(d>1?[B('Digit3','🔨')]:[]):[],col:1};
+    case 'obby':return{L:[B('KeyA','◀'),B('KeyD','▶')],R:[B('Space','⬆️','big')]};
+    case 'shoot':return{L:{joy:WASD},R:s.cfg.boss?[B('Space','🛡️','big')]:[]};
+    case 'rival':return{L:[B('KeyA','◀'),B('KeyD','▶')],R:[B('KeyR','💧')]};
+    case 'rope':return{R:[B('Space','⬆️','big')],tap:'Space'};
+    case 'lane':return{L:[B('ArrowLeft','◀','big')],R:[B('ArrowRight','▶','big')]};
+    case 'dance':return{L:[B('ArrowLeft','←'),B('ArrowDown','↓')],R:[B('ArrowUp','↑'),B('ArrowRight','→')]};
+    case 'catch':return{R:[B('Digit1','🍎'),B('Digit2','🍌')].concat(d>0?[B('Digit3','🍇')]:[]),col:1};
+    case 'versus':return{L:{joy:WASD},R:{joy:ARW4}};}
+  return null;}
+function padClear(){const p=$('#pad');if(!p)return;[...p.querySelectorAll('.vjoy,.vbtn')].forEach(c=>{if(c._off)c._off();});p.innerHTML='';}
+function padSetup(s){padClear();const sp=padSpec(s);
+  if(s.type==='lr'){const L=$('.lrg .L'),R=$('.lrg .R');if(L)L.innerHTML='🍎 사과는 <b>톡</b> 눌러서 따요';if(R)R.innerHTML='🐛 벌레는 <b>길게 꾹</b> 눌러서 쫓아요';}
+  if(!sp)return;let p=$('#pad');if(!p){p=el('div','','');p.id='pad';$('#scr-game').appendChild(p);}
+  const side=(o,cls)=>{if(!o)return;if(o.joy){p.appendChild(mkJoy(cls,o.joy,o));return;}if(!o.length)return;
+    const c=el('div','vcl '+cls+(sp.col?' col':''),'');o.forEach(b=>c.appendChild(mkBtn(b[0],b[1],b[2])));p.appendChild(c);};
+  side(sp.L,'l');side(sp.R,'r');if(sp.tap)RT.on($('#stage'),'pointerdown',()=>{vkey(sp.tap,true);vkey(sp.tap,false);});}
+
+/* ---------- 손가락 동작: 길게 누르기 = 오른쪽 클릭, 두 번 톡톡 = 더블클릭 ---------- */
+function touchGestures(){let lpT=0,lpFired=false,xy=null,dT=0,dXY=null,dSyn=0;
+  document.addEventListener('touchstart',e=>{lpFired=false;clearTimeout(lpT);if(e.touches.length!==1||!RT.alive||!CUR||!/^(lr|rclick)$/.test(CUR.st.type))return;
+    const t=e.touches[0],tg=e.target;xy=[t.clientX,t.clientY];if(!tg.closest||!tg.closest('#stage')||tg.closest('input,select,textarea'))return;
+    lpT=setTimeout(()=>{lpFired=true;const o={bubbles:true,cancelable:true,button:2,buttons:2,clientX:xy[0],clientY:xy[1],view:window};
+      tg.dispatchEvent(new MouseEvent('mousedown',o));tg.dispatchEvent(new MouseEvent('contextmenu',o));try{navigator.vibrate&&navigator.vibrate(25);}catch(x){}},450);},{passive:true});
+  document.addEventListener('touchmove',e=>{const t=e.touches[0];if(xy&&t&&Math.hypot(t.clientX-xy[0],t.clientY-xy[1])>12)clearTimeout(lpT);},{passive:true});
+  const tend=e=>{clearTimeout(lpT);if(lpFired){lpFired=false;if(e.cancelable)e.preventDefault();}};   // 길게 누른 뒤에는 「왼쪽 클릭」이 따라 나오지 않게
+  document.addEventListener('touchend',tend,{passive:false});document.addEventListener('touchcancel',tend,{passive:false});
+  document.addEventListener('contextmenu',e=>{if(e.isTrusted&&!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault();});
+  document.addEventListener('click',e=>{if(!e.isTrusted)return;const now=Date.now(),p=[e.clientX,e.clientY];
+    if(dXY&&now-dT<420&&Math.hypot(p[0]-dXY[0],p[1]-dXY[1])<44){dXY=null;dSyn=now;e.target.dispatchEvent(new MouseEvent('dblclick',{bubbles:true,cancelable:true,view:window,clientX:p[0],clientY:p[1]}));}
+    else{dXY=p;dT=now;}},true);
+  document.addEventListener('dblclick',e=>{if(e.isTrusted&&Date.now()-dSyn<600){e.stopImmediatePropagation();e.preventDefault();}},true);}   // 브라우저가 따로 보내는 더블클릭은 한 번만
+
+/* ---------- 설명 글자를 터치에 맞게 ---------- */
+const TTM={'W A S D (또는 화살표) 키로 움직여서 코인을 모아요!':'왼쪽 조이스틱으로 움직여서 코인을 모아요!','A · D 키로 움직이고':'◀ ▶ 버튼으로 움직이고','스페이스로 점프!':'⬆️ 버튼으로 점프!',
+  'WASD로 피하고, 마우스로 겨눠서 클릭하면 물총 발사!':'조이스틱으로 피하고, 화면을 누르면 그쪽으로 물총 발사!','WASD 이동 · 가까운 블록 클릭':'조이스틱 이동 · 가까운 블록 터치','WASD 이동 · 숫자키로 도구 바꾸기':'조이스틱 이동 · 오른쪽 버튼으로 도구 바꾸기',
+  '화살표가 동그라미에 닿을 때 ← ↓ ↑ → 키!':'화살표가 동그라미에 닿을 때 ← ↓ ↑ → 버튼!','💖 팬 하트는 마우스로 클릭!':'💖 팬 하트는 손가락으로 톡!','마우스로 바구니를 옮기고, 숫자 키로 과일에 맞는 바구니로 바꿔요!':'손가락으로 바구니를 끌고, 오른쪽 버튼으로 바구니를 바꿔요!',
+  'A · D (또는 ← →)로 피하고, 마우스로 겨눠서 클릭!':'◀ ▶ 로 피하고, 라이벌을 톡 눌러서 발사!','R = 물감 채우기':'💧 = 물감 채우기','방향키(또는 WASD)로 🍎 까지! 송충이가 깨면 손을 떼요':'조이스틱으로 🍎 까지! 송충이가 깨면 손을 떼요',
+  '← → (또는 A · D) 로 차선을 바꿔요!':'◀ ▶ 버튼으로 차선을 바꿔요!','블록이 아래 블록 위에 올 때 스페이스 (또는 클릭)!':'블록이 아래 블록 위에 올 때 화면을 톡!','WASD(또는 방향키)로 걷고, 도착하면 스페이스로 땅 파기!':'조이스틱으로 걷고, 도착하면 ⛏️ 버튼으로 땅 파기!',
+  '과일을 클릭하고':'과일을 톡 누르고','옆 과일을 클릭하면 바뀌어요':'옆 과일을 누르면 바뀌어요','발밑 동그라미가 초록일 때 점프! 걸려도 계속할 수 있어요':'동그라미가 초록일 때 화면을 톡! 걸려도 계속할 수 있어요'};
+function TT(t){if(!TOUCH||typeof t!=='string')return t;return TTM[t]||t.replace(/: W A S D$/,': 왼쪽 패드').replace(/: ← ↑ ↓ →$/,': 오른쪽 패드');}
+const TMM=[['마우스 오른쪽 버튼으로 눌러요! 🖱️','길게 꾹 눌러요! 👆'],['오른쪽 버튼이에요','길게 꾹 누르기예요'],['왼쪽 버튼이에요','톡 누르기예요'],['WASD로','조이스틱으로'],['마우스로 클릭해서','손가락으로 눌러서'],
+  ['R 키로','💧 버튼으로'],['숫자 키로','오른쪽 버튼으로'],['방패(스페이스)','방패(🛡️ 버튼)'],['스페이스를 눌러요','⬆️ 버튼을 눌러요'],['(더블클릭)','(두 번 톡톡)'],['더블클릭','두 번 톡톡'],['오른쪽 클릭','길게 꾹 누르기'],['키에서 손을 떼고','손을 떼고'],['번 키 →','번 도구 버튼 →'],['숫자 ','오른쪽 ']];
+const TM=s=>{if(!TOUCH||typeof s!=='string')return s;TMM.forEach(m=>{if(s.includes(m[0]))s=s.split(m[0]).join(m[1]);});return s;};
+function toast(msg){const t=$('#toast');t.textContent=TM(msg);t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800);}
+function touchTexts(){Object.assign(HOW,{
+    click:'나타나는 그림을 손가락으로 <b>톡</b> 눌러요. 사라지기 전에!<br>💣 폭탄이 나오면 누르지 않아요.',
+    desk:'폴더는 <b>빠르게 두 번 톡톡</b> 눌러야 열려요.<br>열린 창은 <b>✕</b> 를 한 번 눌러서 닫아요.',
+    lr:'🍎 사과는 <b>톡</b> 누르고, 🐛 벌레는 <b>길게 꾹</b> 눌러요.<br>(컴퓨터에서는 왼쪽 버튼 · 오른쪽 버튼이에요)',
+    scroll:'화면을 손가락으로 <b>위아래로 밀면</b> 움직여요.<br>깊은 바닷속을 오르내리며 바다 친구를 찾아 눌러요.',
+    web:'연습용 영상 사이트 「키즈튜브」에서 미션을 해요.<br>검색, 화면 밀기, 광고 닫기, 재생, 좋아요, <b>두 번 톡톡</b>으로 크게 보기, 뒤로 가기!',
+    rclick:'아이콘이나 빈 곳을 <b>길게 꾹</b> 누르면 <b>메뉴</b>가 나와요. (컴퓨터에서는 오른쪽 클릭)<br>메뉴에서 복사·붙여넣기·이름 바꾸기·삭제·새 폴더를 골라요.',
+    files:'파일을 <b>끌어서</b> 알맞은 <b>📁 폴더</b>에 넣고, 필요 없는 건 <b>🗑️ 휴지통</b>으로!<br>실수로 버린 파일은 휴지통을 <b>두 번 톡톡</b> 눌러서 <b>되살리기</b> 할 수 있어요.',
+    coin:'왼쪽 아래 <b>조이스틱</b>으로 움직여요.<br>코인을 모두 모아요! 👾 괴물은 피해요.',
+    obby:'<b>◀ ▶</b> 버튼으로 움직이고, <b>⬆️</b> 버튼으로 점프!<br>용암에 떨어지지 않게 🏆 까지 가요. 🚩 깃발은 저장 지점이에요.',
+    shoot:'왼손은 <b>조이스틱</b>으로 움직이고, 오른손으로 <b>화면을 누르면</b> 그쪽으로 물총 발사!',
+    boss:'<b>조이스틱</b>으로 보스의 공격을 피하고, <b>화면을 눌러</b> 물총을 쏴요.<br><b>🛡️</b> 버튼을 누르면 2초 동안 방패가 생겨요!',
+    mine:'<b>조이스틱</b>으로 움직이고, 바로 옆 블록을 <b>손가락으로 눌러서</b> 캐요.<br>보통·어려움에서는 오른쪽 <b>도구 버튼</b>으로 도구를 바꿔요. ✨ 반짝이는 곳에 보석!',
+    dance:'화살표가 동그라미에 닿을 때 <b>← ↓ ↑ →</b> 버튼을 눌러요.<br>💖 팬 하트가 나타나면 <b>손가락으로 톡</b>!',
+    maze:'<b>조이스틱</b>으로 미로를 걸어요. 🗝️ 열쇠를 찾아서 🚪 문으로!<br>🧱 벽돌은 바로 옆에서 <b>손가락으로 누르면</b> 부서져요.',
+    rope:'<b>30초</b> 동안 불 줄을 몇 번 넘는지 도전해요! 걸려도 끝나지 않고 계속할 수 있어요.<br>발밑 동그라미가 <b style="color:#16a34a">초록</b>이 되면 <b>화면을 톡</b> 눌러 점프! (노랑 = 곧 와요)<br>별은 <b>걸린 횟수</b>가 적을수록 많이 받아요.',
+    sneak:'송충이가 <b>잠든 동안에만</b> 조이스틱으로 움직여서 🍎 사과까지 가요.<br>❗ 가 뜨면 곧 깨요! 송충이가 <b>눈을 뜨면 조이스틱에서 손을 떼고</b> 꼼짝 말아요.',
+    rival:'컴퓨터 라이벌과 1 대 1 물감 대결!<br><b>◀ ▶</b> 버튼으로 피하고, <b>라이벌을 톡 눌러서</b> 발사! 물감이 떨어지면 <b>💧</b> 버튼.<br>🎁 이기면 코인과 경험치를 <b>2.5배</b>로 받아요!',
+    catch:'<b>손가락으로 끌어서</b> 바구니로 과일을 받아요.<br>오른쪽 <b>과일 버튼</b>으로 과일에 맞는 바구니로 바꿔야 해요!',
+    versus:'<b>둘이 같이</b> 하는 게임! 왼쪽 사람은 <b>왼쪽 패드</b>, 오른쪽 사람은 <b>오른쪽 패드</b>. (화면이 큰 태블릿이 좋아요)<br>45초 동안 🪙 코인을 더 많이 모으면 승리! 💣 폭탄에 닿으면 잠깐 멈추고 코인 2개가 줄어요.',
+    lane:'내 <b>탈것</b>을 타고 달려요! <b>◀ ▶</b> 버튼으로 차선을 바꿔서 장애물을 피하고 🪙 코인을 주워요.',
+    tower:'블록이 왔다 갔다 해요. 아래 블록 위에 올 때 <b>화면을 톡</b>!<br>삐져나온 부분은 잘려 나가요. <b>딱 맞추면</b> 블록이 조금 넓어져요.',
+    match3:'과일을 누르고 <b>바로 옆</b> 과일을 누르면 자리가 바뀌어요. (끌어도 돼요)<br>같은 과일이 <b>3개 이상 줄</b>을 서면 사라져요. 남은 횟수 안에 목표만큼 모아요!',
+    island:'🗺️ 보물 지도를 읽고 <b>조이스틱</b>으로 걸어가서 <b>⛏️</b> 버튼으로 땅을 파요.<br>지도는 <b>지금 서 있는 곳</b>에서 시작해요. 🌴 나무는 지나갈 수 없어요.',
+    wins:'<b>창</b>을 다뤄요! 위쪽 <b>제목줄</b>을 끌면 창이 움직이고, 오른쪽 아래 <b>모서리 ◢</b> 를 끌면 크기가 바뀌어요.<br><b>—</b> 숨기기 · <b>□</b> 크게 · <b>✕</b> 닫기'});
+  const fix=n=>{if(n.nodeType===3){const v=n.nodeValue,w=v.replace(/오른쪽 클릭/g,'길게 꾹 누르기').replace(/더블클릭/g,'두 번 톡톡').replace(/마우스 휠을 굴려/g,'화면을 밀어');if(w!==v)n.nodeValue=w;}
+    else if(n.nodeType===1&&!/^(INPUT|TEXTAREA|CANVAS|SCRIPT)$/.test(n.tagName))n.childNodes.forEach(fix);};
+  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(fix);})).observe($('#stage'),{childList:true,subtree:true,characterData:true});}
 
 /* ---------- 시작 ---------- */
-load();renderProfiles();applyTheme(null);renderStore();storeInit();
+load();renderProfiles();applyTheme(null);renderStore();touchInit();storeInit().then(cloudInit,cloudInit);
 $('#b-exit').onclick=()=>{RT.stop();closeModal();renderHome();show('home');};
 $('#b-switch').onclick=()=>{P=null;renderProfiles();renderStore();applyTheme(null);show('profiles');};
 $('#b-sound').onclick=()=>{DB.sound=!DB.sound;save();renderHome();if(DB.sound)sfx.ok();};
